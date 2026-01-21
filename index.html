@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ანა ქიმერიძე</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #fafafa;
+        color: #333;
+        line-height: 1.8;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* HEADER */
+    header {
+        background-color: #fff;
+        padding: 20px 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        transition: background 0.3s ease;
+    }
+
+    header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 28px;
+        font-weight: 600;
+        color: #222;
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+    }
+
+    nav li:hover a {
+        color: #b85c38;
+        transition: 0.3s;
+    }
+
+    /* HERO */
+    .hero {
+        padding: 120px 10%;
+        background: linear-gradient(to right, #fdf6f0, #f0e9e1);
+        text-align: center;
+    }
+
+    .hero h2 {
+        font-family: 'Playfair Display', serif;
+        font-size: 46px;
+        font-weight: 600;
+        margin-bottom: 25px;
+        color: #4d3c3a;
+    }
+
+    .hero p {
+        max-width: 700px;
+        margin: 0 auto 40px auto;
+        font-size: 18px;
+        color: #5a4a42;
+    }
+
+    .contact-info p {
+        margin: 8px 0;
+        font-size: 16px;
+    }
+
+    .contact-info a {
+        color: #b85c38;
+    }
+
+    /* SECTIONS */
+    section {
+        padding: 80px 10%;
+    }
+
+    section h3 {
+        font-family: 'Playfair Display', serif;
+        font-size: 36px;
+        margin-bottom: 60px;
+        text-align: center;
+        color: #4d3c3a;
+    }
+
+    /* ABOUT */
+    .about-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .about-text {
+        flex: 1;
+        font-size: 17px;
+        color: #555;
+    }
+
+    .about-text p {
+        margin-bottom: 18px;
+    }
+
+    .about-image {
+        flex: 1;
+        text-align: center;
+    }
+
+    .about-image img {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 20px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        transition: transform 0.3s ease;
+    }
+
+    .about-image img:hover {
+        transform: translateY(-5px);
+    }
+
+    /* EXPERIENCE & CARDS */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+    }
+
+    .card {
+        background: #fff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+    }
+
+    .card h4 {
+        font-family: 'Playfair Display', serif;
+        color: #b85c38;
+        margin-bottom: 15px;
+        font-size: 22px;
+    }
+
+    /* FLOURISH EMBEDS */
+    .flourish-embed {
+        margin: 50px 0;
+    }
+
+    .flourish-embed iframe {
+        width: 100% !important;
+        min-height: 450px;
+        border-radius: 16px;
+        box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+    }
+
+    /* PHOTO GALLERY */
+    .photo-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+        margin-top: 30px;
+    }
+
+    .photo-gallery img {
+        width: 100%;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .photo-gallery img:hover {
+        transform: scale(1.05);
+    }
+
+    /* CONTACT */
+    .contact form {
+        max-width: 550px;
+        margin: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .contact input,
+    .contact textarea {
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    .contact button {
+        background-color: #b85c38;
+        color: #fff;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background 0.3s ease;
+    }
+
+    .contact button:hover {
+        background-color: #97472b;
+    }
+
+    /* FOOTER */
+    footer {
+        background-color: #f8f3ef;
+        text-align: center;
+        padding: 25px;
+        font-size: 14px;
+        color: #777;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+        .about-wrapper {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 768px) {
+        header {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        nav ul {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        section {
+            padding: 60px 5%;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <h1 class="logo">ანა ქიმერიძე</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">მთავარი</a></li>
+                <li><a href="#about">ჩემ შესახებ</a></li>
+                <li><a href="#works">ნამუშევრები</a></li>
+                <li><a href="#achievements">მიღწევები</a></li>
+                <li><a href="#contact">კონტაქტი</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<style>
+/* ===== HEADER ===== */
+header {
+    background-color: #fff;
+    padding: 20px 10%;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Logo */
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #4d3c3a;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+.logo:hover {
+    color: #b85c38;
+}
+
+/* Navigation */
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+}
+
+nav li a {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    color: #4d3c3a;
+    padding: 8px 15px;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+nav li a::after {
+    content: "";
+    display: block;
+    height: 3px;
+    width: 0;
+    background: #b85c38;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+nav li a:hover::after {
+    width: 100%;
+}
+
+nav li a:hover {
+    color: #b85c38;
+    background: rgba(184, 92, 56, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 12px;
+    }
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+}
+</style>
+
+
+<section class="hero" id="home" style="text-align:center; padding:120px 10%; background: linear-gradient(to right, #fdf6f0, #f0e9e1);">
+    <h2 style="font-family:'Playfair Display', serif; font-size:46px; color:#4d3c3a; margin-bottom:30px;">
+        ჟურნალისტიკის სტუდენტი & მულტიმედია კონტენტის შემქმნელი
+    </h2>
+
+    <!-- Contact Icons -->
+    <div class="contact-info" style="display:flex; flex-wrap:wrap; justify-content:center; gap:30px; margin-top:20px; font-size:16px; color:#5a4a42;">
+
+        <!-- Email -->
+        <a href="mailto:anakimeridze8@gmail.com" style="display:flex; align-items:center; gap:8px; color:#b85c38; font-weight:500;">
+            <img src="https://img.icons8.com/ios-glyphs/30/000000/new-post.png" alt="Email" style="width:20px; height:20px;">
+            anakimeridze8@gmail.com
+        </a>
+
+        <!-- Phone -->
+        <a href="tel:+995555728472" style="display:flex; align-items:center; gap:8px; color:#b85c38; font-weight:500;">
+            <img src="https://img.icons8.com/ios-glyphs/30/000000/phone.png" alt="Phone" style="width:20px; height:20px;">
+            +995 555 72 84 72
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://instagram.com/anaakimeridze" target="_blank" style="display:flex; align-items:center; gap:8px; color:#b85c38; font-weight:500;">
+            <img src="https://img.icons8.com/ios-glyphs/30/000000/instagram-new.png" alt="Instagram" style="width:20px; height:20px;">
+            @anaakimeridze
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://facebook.com/Ana Kimeridze" target="_blank" style="display:flex; align-items:center; gap:8px; color:#b85c38; font-weight:500;">
+            <img src="https://img.icons8.com/ios-glyphs/30/000000/facebook-new.png" alt="Facebook" style="width:20px; height:20px;">
+            Ana Kimeridze
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://linkedin.com/in/Ana Kimeridze" target="_blank" style="display:flex; align-items:center; gap:8px; color:#b85c38; font-weight:500;">
+            <img src="https://img.icons8.com/ios-glyphs/30/000000/linkedin.png" alt="LinkedIn" style="width:20px; height:20px;">
+            Ana Kimeridze
+        </a>
+
+    </div>
+</section>
+
+
+<style>
+.hero {
+    padding: 120px 10%;
+    background: linear-gradient(to right, #fdf6f0, #f0e9e1);
+    text-align: center;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    color: #4d3c3a;
+}
+
+/* Contact links */
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.contact-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    color: #5a4a42;
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.contact-links a:hover {
+    color: #b85c38;
+    transform: translateY(-3px);
+}
+
+.contact-icon {
+    width: 24px;
+    height: 24px;
+    filter: invert(22%) sepia(43%) saturate(672%) hue-rotate(320deg) brightness(94%) contrast(92%);
+}
+
+/* Social links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 10px;
+}
+
+.social-links a {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: scale(1.1);
+}
+
+.social-icon {
+    width: 32px;
+    height: 32px;
+    filter: invert(22%) sepia(43%) saturate(672%) hue-rotate(320deg) brightness(94%) contrast(92%);
+}
+</style>
+
+
+<section id="about">
+    <h3>ჩემ შესახებ</h3>
+    <div class="about-wrapper">
+        <div class="about-image">
+            <img src="anakimeridze.jpg" alt="ანა ქიმერიძე">
+        </div>
+        <div class="about-text">
+            <p>
+                მე ვარ <strong>ანა ქიმერიძე</strong>, კავკასიის უნივერსიტეტის ჟურნალისტიკისა და მასობრივი კომუნიკაციის ფაკულტეტის მესამე კურსის სტუდენტი. მედიის სფეროში განვითარება და მაღალი აკადემიური მოსწრება ჩემი მთავარი მახასიათებელია.
+            </p>
+            <p>
+                სწავლების პროცესში მიღებული თეორიული ცოდნა შერწყმულია პრაქტიკულ გამოცდილებასთან, განსაკუთრებით <strong>მულტიმედია პროექტების</strong> ფარგლებში. მაქვს გამოცდილება ტექსტურ, ვიზუალურ და აუდიო ფორმატებში საინფორმაციო, ანალიტიკური და თემატური მასალების მომზადებაში.
+            </p>
+            <p>
+                ჩემი მიზანია შევქმნა სანდო, ეთიკური და საზოგადოებისთვის მნიშვნელოვანი მედია პროდუქტი, რომელიც ერთვება თანამედროვე საინფორმაციო სივრცეში.
+            </p>
+        </div>
+    </div>
+</section> 
+
+
+            <div class="additional-info">
+    <div class="info-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="Education Icon" class="info-icon">
+        <h4>განათლება</h4>
+        <p>კავკასიის უნივერსიტეტი, ჟურნალისტიკა და მასობრივი კომუნიკაცია (2023-2027) – <strong>GPA 4.0</strong></p>
+    </div>
+
+    <div class="info-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/206/206626.png" alt="Languages Icon" class="info-icon">
+        <h4>ენები</h4>
+        <p>ქართული (C2), ინგლისური (C1), ესპანური (A2)</p>
+    </div>
+
+    <div class="info-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2838/2838897.png" alt="Skills Icon" class="info-icon">
+        <h4>უნარები</h4>
+        <ul>
+            <li>კომპიუტერული უნარები: Microsoft Office, Google Workspace</li>
+            <li>Adobe პროგრამები: Photoshop, Illustrator, Premiere Pro, After Effects</li>
+            <li>ვიზუალური კონტენტის შექმნა და მონტაჟი</li>
+            <li>მულტიმედია storytelling და ციფრული პლატფორმების მართვა</li>
+        </ul>
+    </div>
+</div>
+
+<style>
+.additional-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.info-card {
+    flex: 1 1 300px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.info-card h4 {
+    font-family: 'Playfair Display', serif;
+    color: #b85c38;
+    font-size: 20px;
+    margin: 15px 0 10px 0;
+}
+
+.info-card p, .info-card li {
+    font-size: 16px;
+    color: #555;
+}
+
+.info-card ul {
+    padding-left: 20px;
+    margin: 5px 0 0 0;
+}
+
+.info-icon {
+    width: 40px;
+    height: 40px;
+    display: block;
+}
+  
+/* Responsive */
+@media (max-width: 768px) {
+    .additional-info {
+        flex-direction: column;
+        align-items: center;
+    }
+    .info-card {
+        width: 100%;
+    }
+}
+</style>
+
+
+<style>
+/* ABOUT SECTION */
+#about {
+    padding: 80px 10%;
+    background-color: #fdf6f0;
+}
+
+#about h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #4d3c3a;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* Wrapper for image + text */
+.about-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+/* Image styling */
+.about-image {
+    flex: 1;
+    text-align: center;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.03);
+}
+
+/* Text styling */
+.about-text {
+    flex: 1;
+    font-size: 17px;
+    color: #555;
+    line-height: 1.8;
+}
+
+.about-text p {
+    margin-bottom: 20px;
+}
+
+/* Highlight strong text */
+.about-text strong {
+    color: #b85c38;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .about-wrapper {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-wrapper {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .about-text {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    #about h3 {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .about-text {
+        font-size: 15px;
+    }
+}
+</style>
+
+
+<section id="experience">
+    <h3>გამოცდილება</h3>
+    <div class="experience-wrapper">
+        <div class="experience-card">
+            <p>ჟურნალისტიკის სწავლის პარალელურად დავაგროვე პრაქტიკული გამოცდილება სხვადასხვა ფორმატის მედიაპროდუქტის შექმნაში.</p>
+            <p>მაქვს გამოცდილება <strong>ფოტო და ვიდეო მასალის გადაღებაში, მონტაჟში და ვიზუალური ნარატივის აგებაში</strong>.</p>
+            <p>მონაწილეობდი ჯგუფურ მედიაპროექტებში, სადაც ვიყავი პასუხისმგებელი კვლევაზე, კონტენტის დაგეგმვასა და ციფრული პლატფორმებისთვის მასალის ადაპტაციაზე.</p>
+        </div>
+    </div>
+</section>
+
+<style>
+/* EXPERIENCE SECTION */
+#experience {
+    padding: 80px 10%;
+    background-color: #f8f3ef;
+}
+
+#experience h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #4d3c3a;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* Wrapper and card styling */
+.experience-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.experience-card {
+    background: #fff;
+    padding: 40px 35px;
+    max-width: 800px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+    line-height: 1.8;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.experience-card p {
+    margin-bottom: 20px;
+    font-size: 17px;
+    color: #555;
+}
+
+.experience-card strong {
+    color: #b85c38;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .experience-card {
+        padding: 35px 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .experience-card {
+        padding: 30px 20px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    #experience h3 {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .experience-card {
+        padding: 25px 15px;
+        font-size: 15px;
+    }
+}
+</style>
+
+
+<section id="works">
+    <h3>ჩემი ნამუშევრები</h3>
+
+    <!-- Cards block -->
+    <div class="works-cards">
+        <div class="card">
+            <h4>აუდიომასალა</h4>
+        </div>
+    </div>
+
+    <!-- Flourish visualization -->
+    <div class="flourish-embed flourish-cards" data-src="visualisation/27299726">
+        <script src="https://public.flourish.studio/resources/embed.js"></script>
+        <noscript>
+            <img src="https://public.flourish.studio/visualisation/27299726/thumbnail"
+                 width="100%" alt="cards visualization" />
+        </noscript>
+    </div>
+</section>
+
+<style>
+/* Works Section */
+#works {
+    padding: 80px 10%;
+    background-color: #fafafa;
+}
+
+#works h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #4d3c3a;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* Cards container */
+.works-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.works-cards .card {
+    background: #fff;
+    padding: 35px 50px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-width: 200px;
+}
+
+.works-cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.works-cards .card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #b85c38;
+}
+
+/* Flourish embed */
+.flourish-embed {
+    max-width: 900px;
+    margin: 0 auto 50px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.flourish-embed iframe {
+    width: 100% !important;
+    min-height: 500px;
+    border: none;
+    border-radius: 16px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .works-cards {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .works-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .works-cards .card {
+        width: 80%;
+        padding: 30px;
+    }
+
+    .flourish-embed iframe {
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    #works h3 {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .works-cards .card h4 {
+        font-size: 20px;
+    }
+}
+</style>
+
+
+    <section id="multimedia">
+    
+
+    <!-- Card header -->
+    <div class="works-cards">
+        <div class="card">
+            <h4>მულტიმედია პროექტები</h4>
+        </div>
+    </div>
+
+    <!-- Sway embeds -->
+    <div class="works-embeds">
+        <iframe src="https://sway.cloud.microsoft/s/LUVp5Sy0sjyI1yGM/embed"
+                frameborder="0" scrolling="no"
+                sandbox="allow-forms allow-modals allow-orientation-lock allow-popups allow-same-origin allow-scripts"
+                allowfullscreen mozallowfullscreen msallowfullscreen webkitallowfullscreen>
+        </iframe>
+
+        <iframe src="https://sway.cloud.microsoft/s/vA0BoxgpreRl2hpW/embed"
+                frameborder="0" scrolling="no"
+                sandbox="allow-forms allow-modals allow-orientation-lock allow-popups allow-same-origin allow-scripts"
+                allowfullscreen mozallowfullscreen msallowfullscreen webkitallowfullscreen>
+        </iframe>
+
+        <iframe src="https://sway.cloud.microsoft/s/P8VmZPcNH2hNFA7f/embed"
+                frameborder="0" scrolling="no"
+                sandbox="allow-forms allow-modals allow-orientation-lock allow-popups allow-same-origin allow-scripts"
+                allowfullscreen mozallowfullscreen msallowfullscreen webkitallowfullscreen>
+        </iframe>
+    </div>
+
+    
+
+<style>
+/* Multimedia Section */
+#multimedia {
+    padding: 80px 10%;
+    background-color: #fafafa;
+}
+
+#multimedia h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #4d3c3a;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* Card header */
+.works-cards {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.works-cards .card {
+    background: #fff;
+    padding: 35px 50px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-width: 200px;
+}
+
+.works-cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.works-cards .card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #b85c38;
+}
+
+/* Sway embeds */
+.works-embeds {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.works-embeds iframe {
+    width: 100%;
+    max-width: 760px;
+    height: 500px;
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.works-embeds iframe:hover {
+    transform: scale(1.02);
+}
+
+/* Flourish embed */
+.flourish-embed {
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.flourish-embed iframe {
+    width: 100% !important;
+    min-height: 500px;
+    border: none;
+    border-radius: 16px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .works-embeds {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .works-embeds iframe {
+        max-width: 90%;
+        height: 400px;
+    }
+
+    .works-cards .card {
+        width: 80%;
+        padding: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    #multimedia h3 {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .works-cards .card h4 {
+        font-size: 20px;
+    }
+
+    .works-embeds iframe {
+        height: 350px;
+    }
+}
+</style>
+
+
+    <section id="photos">
+    
+
+    <!-- Card header -->
+    <div class="works-cards">
+        <div class="card">
+            <h4>ფოტომასალა</h4>
+        </div>
+    </div>
+
+    <!-- Flourish embed -->
+    <div class="flourish-embed flourish-cards" data-src="visualisation/27315478">
+        <script src="https://public.flourish.studio/resources/embed.js"></script>
+        <noscript>
+            <img src="https://public.flourish.studio/visualisation/27315478/thumbnail"
+                 width="100%" alt="cards visualization" />
+        </noscript>
+    </div>
+</section>
+
+<style>
+/* Photos Section */
+#photos {
+    padding: 80px 10%;
+    background-color: #fafafa;
+}
+
+#photos h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #4d3c3a;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+/* Card header */
+.works-cards {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.works-cards .card {
+    background: #fff;
+    padding: 35px 50px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-width: 200px;
+}
+
+.works-cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.works-cards .card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #b85c38;
+}
+
+/* Flourish embed */
+.flourish-embed {
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+.flourish-embed iframe {
+    width: 100% !important;
+    min-height: 500px;
+    border: none;
+    border-radius: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .works-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .works-cards .card {
+        width: 80%;
+        padding: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    #photos h3 {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .works-cards .card h4 {
+        font-size: 20px;
+    }
+
+    .flourish-embed iframe {
+        min-height: 400px;
+    }
+}
+</style>
+
+
+<section id="achievements">
+    <h3>მიღწევები</h3>
+    <div class="cards" style="justify-content: center; gap: 30px; display: flex; flex-wrap: wrap; max-width:1200px; margin:auto;">
+        
+        <div class="card" style="flex:1 1 280px; max-width:350px; padding: 30px; border-radius: 20px; background:#fff8f2; box-shadow:0 12px 30px rgba(0,0,0,0.08); text-align:left;">
+            <h4 style="color:#b85c38; margin-bottom:20px;">სკოლა</h4>
+            <p style="font-size:16px; color:#555; line-height:1.6;">
+                დავამთავრე სკოლა <strong>ოქროს მედალზე</strong>, რაც ჩემთვის პირველი მნიშვნელოვანი აკადემიური მიღწევაა.
+            </p>
+        </div>
+
+        <div class="card" style="flex:1 1 280px; max-width:350px; padding: 30px; border-radius: 20px; background:#f0f4ff; box-shadow:0 12px 30px rgba(0,0,0,0.08); text-align:left;">
+            <h4 style="color:#3c5cb8; margin-bottom:20px;">ერთიანი ეროვნული გამოცდები</h4>
+            <p style="font-size:16px; color:#555; line-height:1.6;">
+                მივიღე <strong>სრული დაფინანსება</strong> ერთიან ეროვნულ გამოცდებზე, რაც საშუალებას მაძლევს განათლების გაგრძელებაში მაქსიმალურად წარმატებული ვიყო.
+            </p>
+        </div>
+
+        <div class="card" style="flex:1 1 280px; max-width:350px; padding: 30px; border-radius: 20px; background:#f2fff7; box-shadow:0 12px 30px rgba(0,0,0,0.08); text-align:left;">
+            <h4 style="color:#38b85c; margin-bottom:20px;">უნივერსიტეტის დაფინანსება</h4>
+            <p style="font-size:16px; color:#555; line-height:1.6;">
+                მოვიპოვე <strong>უნივერსიტეტის შიდა დაფინანსება</strong>, რაც ხელს უწყობს ჩემი აკადემიური განვითარებისა და კვლევების გაგრძელებას.
+            </p>
+        </div>
+
+        <div class="card" style="flex:1 1 280px; max-width:350px; padding: 30px; border-radius: 20px; background:#fff4f8; box-shadow:0 12px 30px rgba(0,0,0,0.08); text-align:left;">
+            <h4 style="color:#b83c85; margin-bottom:20px;">სტიპენდია</h4>
+            <p style="font-size:16px; color:#555; line-height:1.6;">
+                ვარ თავდაცვის სამინისტროს <strong>სტიპენდიანტი</strong>, რაც მნიშვნელოვანი მიღწევაა და მეტ მოტივაციას მაძლევს სწავლისა და პრაქტიკისთვის.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Responsive adjustments -->
+<style>
+@media (max-width:1024px){
+    #achievements .cards {
+        justify-content: center;
+        gap: 25px;
+    }
+    #achievements .card {
+        max-width: 45%;
+    }
+}
+
+@media (max-width:768px){
+    #achievements .card {
+        max-width: 90%;
+        margin:auto;
+    }
+}
+</style>
+
+
+<section class="contact" id="contact">
+    <h3>კონტაქტი</h3>
+    <form>
+        <input type="text" placeholder="სახელი" required>
+        <input type="email" placeholder="ელფოსტა" required>
+        <textarea rows="5" placeholder="შეტყობინება" required></textarea>
+        <button type="submit">გაგზავნა</button>
+    </form>
+</section>
+
+<footer>
+    © 2026 ყველა უფლება დაცულია
+</footer>
+
+<style>
+/* Contact Section */
+.contact {
+    padding: 80px 10%;
+    background-color: #fdf6f0;
+    text-align: center;
+}
+
+.contact h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: #4d3c3a;
+    margin-bottom: 50px;
+}
+
+/* Contact Form */
+.contact form {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact input,
+.contact textarea {
+    padding: 15px 18px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    border-color: #b85c38;
+    box-shadow: 0 4px 10px rgba(184, 92, 56, 0.2);
+    outline: none;
+}
+
+.contact button {
+    background-color: #b85c38;
+    color: #fff;
+    padding: 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.contact button:hover {
+    background-color: #97472b;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+    background-color: #f8f3ef;
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+    color: #777;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .contact h3 {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .contact input,
+    .contact textarea,
+    .contact button {
+        font-size: 15px;
+        padding: 12px;
+    }
+}
+</style>
+
+
+</body>
+</html>
